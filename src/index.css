@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 5%;
+    --foreground: 213 31% 91%;
+
+    --card: 222 40% 9%;
+    --card-foreground: 213 31% 91%;
+
+    --primary: 252 87% 67%;
+    --primary-foreground: 222 47% 5%;
+
+    --secondary: 262 80% 60%;
+    --secondary-foreground: 213 31% 91%;
+
+    --muted: 223 34% 14%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 252 87% 67%;
+    --accent-foreground: 213 31% 91%;
+
+    --destructive: 0 72% 62%;
+    --destructive-foreground: 213 31% 91%;
+
+    --border: 223 34% 16%;
+    --input: 223 34% 14%;
+    --ring: 252 87% 67%;
+
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% -20%, hsla(252, 87%, 67%, 0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 100% 80%, hsla(262, 80%, 60%, 0.08) 0%, transparent 60%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full;
+    background: hsl(223 34% 22%);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(252 87% 67% / 0.5);
+  }
+}
+
+@layer utilities {
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--muted)) 25%,
+      hsl(223 34% 18%) 50%,
+      hsl(var(--muted)) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite linear;
+  }
+
+  .glass {
+    background: hsl(var(--card) / 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .glow-border {
+    border: 1px solid hsl(var(--border));
+    box-shadow:
+      0 0 0 1px hsl(252 87% 67% / 0.06),
+      inset 0 1px 0 0 hsl(252 87% 67% / 0.06);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(252, 87%, 72%) 0%, hsl(262, 80%, 70%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.4s ease-out both;
+  }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+@keyframes fadeUp {
+  0%   { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
